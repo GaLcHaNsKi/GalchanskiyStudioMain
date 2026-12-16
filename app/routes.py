@@ -6,6 +6,7 @@ bp = Blueprint('main', __name__)
 PROJECTS = (
     {'name': 'Library', 'description': 'Управление книгами и библиотечным каталогом.', 'icon': 'book', 'theme': 'library'},
     {'name': 'Guitar Tuner', 'description': 'Точный офлайн-тюнер для гитары и баса.', 'icon': 'guitar', 'theme': 'tuner'},
+    {'name': 'Печатная касса', 'description': 'Калькулятор стоимости 3D-печати в сомони.', 'icon': 'layers', 'theme': 'print-ledger'},
 )
 FEATURES = (
     'Поддержка шестиструнной гитары', 'Поддержка четырёхструнной бас-гитары',
@@ -47,6 +48,27 @@ def download_apk():
 @bp.get('/health')
 def health():
     return {'status': 'ok'}
+
+
+@bp.get('/projects/print-ledger')
+def print_ledger():
+    path = Path(current_app.config['PRINT_LEDGER_APK_PATH'])
+    try:
+        size = path.stat().st_size if path.is_file() else None
+    except OSError:
+        size = None
+    return render_template('print_ledger.html', apk_size=size)
+
+
+@bp.get('/downloads/print-ledger.apk')
+def download_print_ledger():
+    try:
+        return send_file(Path(current_app.config['PRINT_LEDGER_APK_PATH']),
+                         mimetype='application/vnd.android.package-archive',
+                         as_attachment=True, download_name='print-ledger-1.0.0.apk',
+                         conditional=True, max_age=0)
+    except (FileNotFoundError, IsADirectoryError, PermissionError):
+        abort(404)
 
 
 @bp.app_errorhandler(404)

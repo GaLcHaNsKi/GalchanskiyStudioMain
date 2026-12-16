@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Печатная касса — стоимость 3D-печати | {{ config.STUDIO_NAME }}{% endblock %}
+{% block description %}Рассчитайте стоимость 3D-печати в сомони: пластик, время принтера, обработка и моделирование. Бесплатное офлайн-приложение для Android 8.0+.{% endblock %}
+{% block content %}
+<div class="container product-page">
+  <a class="back-link" href="{{ url_for('main.index') }}">{{ icon('back') }} На главную</a>
+  <section class="product-hero" aria-labelledby="product-title">
+    <div class="product-copy">
+      <div class="project-icon">{{ icon('layers') }}</div>
+      <p class="eyebrow">ANDROID · OFFLINE</p>
+      <h1 id="product-title">Печатная касса</h1>
+      <p class="product-subtitle">От модели — к цене заказа</p>
+      <p class="product-description">Введите вес пластика и время печати, добавьте обработку и моделирование. Касса рассчитает стоимость в сомони и округлит цену для клиента вверх до ближайших 5 сомони.</p>
+      {% if apk_size is not none %}
+      <a class="button button-solid" href="{{ url_for('main.download_print_ledger') }}">{{ icon('download') }} Скачать APK</a>
+      <p class="download-caption">1.0.0 · {{ '%.0f' | format(apk_size / 1024) }} КиБ · Android 8.0+</p>
+      {% else %}<span class="button button-disabled" aria-disabled="true">Скоро будет доступно</span>{% endif %}
+      <p class="download-caption">Galchanskiy Studio × Липуха</p>
+    </div>
+    <aside class="release-info" aria-labelledby="example-title">
+      <p class="eyebrow">ПРИМЕР РАСЧЁТА</p>
+      <h2 id="example-title">Один заказ. Всё учтено.</h2>
+      <dl>
+        <div><dt>Пластик · 322 г</dt><dd>25,76 сом</dd></div>
+        <div><dt>Печать · 12 ч 38 мин</dt><dd>50,53 сом</dd></div>
+        <div><dt>По тарифам</dt><dd>76,29 сом</dd></div>
+        <div><dt>Цена для клиента</dt><dd>80 сомони</dd></div>
+      </dl>
+      <p class="download-caption">Стандартные тарифы: 80 сом/кг пластика и 4 сом/час печати. Можно настроить под свою мастерскую.</p>
+    </aside>
+  </section>
+  <section class="product-section" aria-labelledby="features-title">
+    <div class="section-heading"><h2 id="features-title"><span>/</span> Возможности</h2><div class="heading-line"></div></div>
+    <ul class="feature-grid">
+      <li>{{ icon('check') }} Пластик, печать, обработка и моделирование</li>
+      <li>{{ icon('check') }} Собственные тарифы для каждой работы</li>
+      <li>{{ icon('check') }} Округление цены вверх до 5 сомони</li>
+      <li>{{ icon('check') }} Копирование цены одним нажатием</li>
+      <li>{{ icon('check') }} Сохранение тарифов и текущего расчёта</li>
+      <li>{{ icon('check') }} Без интернета, аккаунта и рекламы</li>
+    </ul>
+  </section>
+  <section class="release-info" aria-labelledby="about-title">
+    <h2 id="about-title">О приложении</h2>
+    <dl><div><dt>Версия</dt><dd>1.0.0</dd></div><div><dt>Android</dt><dd>8.0 и новее</dd></div><div><dt>Данные</dt><dd>Только на устройстве</dd></div></dl>
+  </section>
+</div>
+{% endblock %}
