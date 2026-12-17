@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}{{ config.STUDIO_NAME }} — полезные приложения для Android{% endblock %}
-{% block description %}Проекты Galchanskiy Studio: гитарный тюнер для Android, калькулятор стоимости 3D-печати и Library для каталога и учёта выдачи книг.{% endblock %}
+{% block title %}{{ config.STUDIO_NAME }} — полезные приложения для Android и GNOME{% endblock %}
+{% block description %}Проекты Galchanskiy Studio: гитарный тюнер для Android, калькулятор стоимости 3D-печати, Library для учёта книг и Musical Top Bar для музыкальной подсветки GNOME.{% endblock %}
 {% block canonical %}<link rel="canonical" href="https://galchanskiy-studio.com/">{% endblock %}
 {% block content %}
 <div class="home-background" aria-hidden="true"><div class="technical-grid"></div><div class="diagonal diagonal-one"></div><div class="diagonal diagonal-two"></div></div>
 <section class="container hero" aria-labelledby="hero-title">
   <div class="hero-copy">
     <h1 id="hero-title">Разработка<br>полезного <span>софта.</span></h1>
-    <p>Приложения для Android: тюнер для гитары и баса, расчёт стоимости 3D-печати и учёт книг.</p>
+    <p>Приложения для Android и GNOME, инструменты для музыки, 3D-печати и учёта книг.</p>
     <ul class="tech-tags" aria-label="Наш подход"><li>{{ icon('code') }} Software</li><li>{{ icon('spark') }} AI-powered</li><li>{{ icon('layers') }} Engineering</li></ul>
   </div>
   <div class="code-art" aria-hidden="true">
@@ -34,6 +34,7 @@
       <h3>{{ project.name }}</h3><p>{{ project.description }}</p>
       {% if project.theme == 'library' %}
         {% if config.LIBRARY_URL %}<a class="button" href="{{ config.LIBRARY_URL }}">{{ icon('external') }} Открыть Library</a>{% else %}<span class="button button-disabled" aria-disabled="true">Ссылка скоро появится</span>{% endif %}
+      {% elif project.theme == 'musical-top-bar' %}<a class="button" href="{{ url_for('main.musical_top_bar') }}">Открыть расширение</a>
       {% elif project.theme == 'print-ledger' %}<a class="button" href="{{ url_for('main.print_ledger') }}">Открыть калькулятор {{ icon('arrow') }}</a>
       {% else %}<a class="button" href="{{ url_for('main.guitar_tuner') }}">Открыть тюнер {{ icon('arrow') }}</a>{% endif %}
     </article>

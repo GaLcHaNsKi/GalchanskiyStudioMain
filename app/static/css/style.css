@@ -10,3 +10,23 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}.project-card:hover{transform:none}}
 
 .phone-frame-with-screenshot{aspect-ratio:auto;background:#0b1018}.phone-frame-with-screenshot:before{display:none}.phone-frame-with-screenshot img{display:block;width:100%;height:auto}
+
+/* Musical Top Bar product page */
+.musical-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.musical-page .product-hero { gap: 40px; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.musical-page .eyebrow, .musical-page .download-caption { font-size: 14px; }
+.musical-page .release-info p { margin-top: 18px; color: var(--muted); }
+.musical-note { margin-top: 16px; color: var(--muted); }
+.musical-preview { margin: 28px 0; }
+.musical-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+.musical-preview figcaption { margin-top: 12px; color: var(--muted); }
+.musical-preview strong { color: var(--text); }
+.musical-install li { margin: 18px 0; }
+.musical-install pre { max-width: 100%; overflow-x: auto; padding: 18px; background: var(--bg); border-radius: 10px; font-size: 14px; }
+.musical-install code { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .musical-page .product-hero { grid-template-columns: 1fr; }
+  .musical-page .product-copy h1 { font-size: clamp(32px, 8vw, 44px); }
+  .musical-install { padding: 20px; }
+  .musical-install ol { padding-left: 20px; }
+}

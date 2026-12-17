@@ -1,0 +1,3 @@
+Source commit ded4d22aab7312d85b3bb2fbbd76cd7998df709c
+4c2b369137bba2fbe26cb46ef90b3f33d08205a08cd848a2583d3ca0548ef241  musical-top-bar-4.shell-extension.zip
+28f60e05465e5185432437419cc74ba57a8c5a7275d48455edc03ec6641e88f3  musical-top-bar-4-gnome-extensions.shell-extension.zip

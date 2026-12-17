@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Музыкальный топбар для GNOME — Musical Top Bar{% endblock %}
+{% block description %}Волны и эквалайзер на верхней панели GNOME 46 в ритме системного звука. Скачайте Musical Top Bar для Ubuntu 24.04 с настройкой эффектов и чувствительности.{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://galchanskiy-studio.com/projects/musical-top-bar">{% endblock %}
+{% block content %}
+<div class="container product-page musical-page">
+  <a class="back-link" href="{{ url_for('main.index') }}">{{ icon('back') }} На главную</a>
+  <section class="product-hero" aria-labelledby="product-title">
+    <div class="product-copy">
+      <p class="eyebrow">UBUNTU 24.04 · GNOME 46</p>
+      <h1 id="product-title">Музыка на верхней панели</h1>
+      <p class="product-subtitle">Musical Top Bar</p>
+      <p class="product-description">Волны расходятся от центра панели, а эквалайзер поднимается в ритме звука. Расширение реагирует на музыку, видео, игры и уведомления через системный аудиовыход по умолчанию.</p>
+      <div class="musical-actions">
+        {% if zip_size is not none %}
+        <a class="button button-solid" href="{{ url_for('main.download_musical_top_bar') }}">{{ icon('download') }} Скачать ZIP</a>
+        {% else %}<span class="button button-disabled">Скачивание временно недоступно</span>{% endif %}
+        <a class="button" href="https://github.com/GaLcHaNsKi/MusicalTopBar">{{ icon('github') }} Исходники</a>
+      </div>
+      <p class="download-caption">Версия 4{% if zip_size is not none %} · {{ '%.1f' | format(zip_size / 1024) }} КиБ{% endif %} · GPL-3.0-or-later</p>
+    </div>
+    <aside class="release-info">
+      <h2>Звук остаётся на устройстве</h2>
+      <p>Расширение получает звук с монитора аудиовыхода через <code>parec</code> и анализирует его в памяти. Микрофон не используется, аудио не сохраняется и не отправляется.</p>
+      <p>Работает с PulseAudio и PipeWire-Pulse. В настройках доступны восемь эффектов, чувствительность и плавность. Цвета можно менять для шести цветовых режимов.</p>
+    </aside>
+  </section>
+  <section class="product-section" aria-labelledby="effects-title">
+    <h2 id="effects-title">Два способа увидеть музыку</h2>
+    <p class="musical-note">Реальные снимки панели в тестовом сеансе GNOME 46 при воспроизведении системного звука. Нажмите на снимок, чтобы открыть его в полном размере.</p>
+    <figure class="musical-preview">
+      <a href="{{ url_for('static', filename='images/musical-top-bar-center-waves.png') }}"><img src="{{ url_for('static', filename='images/musical-top-bar-center-waves.png') }}" width="1280" height="160" alt="Цветные волны расходятся от центра верхней панели GNOME"></a>
+      <figcaption><strong>Center waves</strong> — волны движутся к краям панели. Цвет зависит от преобладающей частоты, сила и частота импульсов — от звука.</figcaption>
+    </figure>
+    <figure class="musical-preview">
+      <a href="{{ url_for('static', filename='images/musical-top-bar-equalizer.png') }}"><img src="{{ url_for('static', filename='images/musical-top-bar-equalizer.png') }}" width="1280" height="160" alt="Частотный эквалайзер поднимается от нижнего края панели GNOME"></a>
+      <figcaption><strong>Spectrum equalizer</strong> — низкие частоты слева, высокие справа. Высота столбиков следует за громкостью каждой полосы.</figcaption>
+    </figure>
+  </section>
+  <section class="release-info musical-install" aria-labelledby="install-title">
+    <h2 id="install-title">Установка на Ubuntu 24.04 / GNOME 46</h2>
+    <ol>
+      <li>Скачайте ZIP и откройте терминал в папке с архивом.</li>
+      <li>Установите зависимость и расширение.
+        <pre><code>sudo apt install pulseaudio-utils
+gnome-extensions install --force musical-top-bar-4.shell-extension.zip</code></pre>
+      </li>
+      <li>Сохраните работу, выйдите из учётной записи и войдите снова, чтобы GNOME загрузил расширение.</li>
+      <li>Включите расширение и откройте настройки.
+        <pre><code>gnome-extensions enable musical-top-bar@galchanski
+gnome-extensions prefs musical-top-bar@galchanski</code></pre>
+      </li>
+    </ol>
+    <p>В разделе Animation → Effect выберите Center waves или Spectrum equalizer и запустите звук. При обновлении предыдущий выбор эффекта сохраняется. После смены аудиовыхода выключите и снова включите расширение.</p>
+    <p>Проверена совместимость с GNOME Shell 46. UUID расширения — <code>musical-top-bar@galchanski</code>.</p>
+  </section>
+</div>
+{% endblock %}
