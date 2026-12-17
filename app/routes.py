@@ -4,9 +4,9 @@ from flask import Blueprint, abort, current_app, render_template, send_file
 
 bp = Blueprint('main', __name__)
 PROJECTS = (
-    {'name': 'Library', 'description': 'Управление книгами и библиотечным каталогом.', 'icon': 'book', 'theme': 'library'},
-    {'name': 'Guitar Tuner', 'description': 'Точный офлайн-тюнер для гитары и баса.', 'icon': 'guitar', 'theme': 'tuner'},
-    {'name': 'Печатная касса', 'description': 'Калькулятор стоимости 3D-печати в сомони.', 'icon': 'layers', 'theme': 'print-ledger'},
+    {'name': 'Library', 'description': 'Каталог книг и учёт выдачи и возврата в домашней или небольшой библиотеке.', 'icon': 'book', 'theme': 'library'},
+    {'name': 'Guitar Tuner', 'description': 'Гитарный тюнер для Android: настройка гитары и баса через микрофон без интернета.', 'icon': 'guitar', 'theme': 'tuner'},
+    {'name': 'Печатная касса', 'description': 'Калькулятор стоимости 3D-печати для Android: пластик, время принтера и ручная работа.', 'icon': 'layers', 'theme': 'print-ledger'},
 )
 FEATURES = (
     'Поддержка шестиструнной гитары', 'Поддержка четырёхструнной бас-гитары',

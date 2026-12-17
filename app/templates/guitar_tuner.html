@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
-{% block title %}Guitar Tuner — тюнер для Android | {{ config.STUDIO_NAME }}{% endblock %}
+{% block title %}Гитарный тюнер для Android — Guitar Tuner{% endblock %}
 {% block description %}Простой и точный офлайн-тюнер для гитары и баса. Без рекламы. Скачать APK Guitar Tuner для Android {{ config.GUITAR_TUNER_MIN_ANDROID }} и новее.{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://galchanskiy-studio.com/projects/guitar-tuner">{% endblock %}
 {% block content %}
 <div class="container product-page">
   <a class="back-link" href="{{ url_for('main.index') }}">{{ icon('back') }} На главную</a>
   <section class="product-hero" aria-labelledby="product-title">
-    <div class="product-copy"><div class="project-icon tuner-icon">{{ icon('guitar') }}</div><p class="eyebrow">ANDROID · OFFLINE</p><h1 id="product-title">Guitar Tuner</h1><p class="product-subtitle">Простой и точный тюнер для Android</p><p class="product-description">Настройте гитару или бас с помощью микрофона телефона. Автоматическое определение струны и стрелочный индикатор помогут найти точное звучание.</p>
+    <div class="product-copy"><div class="project-icon tuner-icon">{{ icon('guitar') }}</div><p class="eyebrow">ANDROID · OFFLINE</p><h1 id="product-title">Тюнер для гитары и баса</h1><p class="product-subtitle">Guitar Tuner для Android</p><p class="product-description">Настройте гитару или бас с помощью микрофона телефона. Автоматическое определение струны и стрелочный индикатор помогут найти точное звучание.</p>
     {% if apk_size is not none %}<a class="button button-solid" href="{{ url_for('main.download_apk') }}">{{ icon('download') }} Скачать APK</a><p class="download-caption">{{ config.GUITAR_TUNER_VERSION }} · {{ '%.1f' | format(apk_size / 1048576) }} МиБ · Android {{ config.GUITAR_TUNER_MIN_ANDROID }}+</p>{% else %}<span class="button button-disabled" aria-disabled="true">Скоро будет доступно</span>{% endif %}
     </div>
     <div class="phone-frame{% if config.GUITAR_TUNER_SCREENSHOTS %} phone-frame-with-screenshot{% endif %}">
@@ -13,6 +14,14 @@
     </div>
   </section>
   <section class="product-section" aria-labelledby="features-title"><div class="section-heading"><h2 id="features-title"><span>/</span> Возможности</h2><div class="heading-line"></div></div><ul class="feature-grid">{% for feature in features %}<li>{{ icon('check') }} {{ feature }}</li>{% endfor %}</ul></section>
+  <section class="product-section" aria-labelledby="tuning-guide-title">
+    <div class="section-heading"><h2 id="tuning-guide-title"><span>/</span> Как настроить гитару по телефону</h2><div class="heading-line"></div></div>
+    <ol class="tuning-steps">
+      <li>Откройте приложение, разрешите доступ к микрофону и выберите гитару или бас.</li>
+      <li>Дёрните одну открытую струну, приглушив остальные. Приложение покажет, какую струну оно распознало.</li>
+      <li>Плавно поверните колок: если нота низкая, подтяните струну, если высокая — ослабьте. Когда стрелка окажется по центру, переходите к следующей струне.</li>
+    </ol>
+  </section>
   <section class="product-section" aria-labelledby="whats-new-title">
     <div class="section-heading"><h2 id="whats-new-title"><span>/</span> Что нового в 0.2.0</h2><div class="heading-line"></div></div>
     <ul class="feature-grid">

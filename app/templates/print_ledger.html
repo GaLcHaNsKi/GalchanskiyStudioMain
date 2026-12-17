@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
-{% block title %}Печатная касса — стоимость 3D-печати | {{ config.STUDIO_NAME }}{% endblock %}
+{% block title %}Калькулятор стоимости 3D-печати для Android — Печатная касса{% endblock %}
 {% block description %}Рассчитайте стоимость 3D-печати в сомони: пластик, время принтера, обработка и моделирование. Бесплатное офлайн-приложение для Android 8.0+.{% endblock %}
+{% block canonical %}<link rel="canonical" href="https://galchanskiy-studio.com/projects/print-ledger">{% endblock %}
 {% block content %}
 <div class="container product-page">
   <a class="back-link" href="{{ url_for('main.index') }}">{{ icon('back') }} На главную</a>
@@ -8,8 +9,8 @@
     <div class="product-copy">
       <div class="project-icon">{{ icon('layers') }}</div>
       <p class="eyebrow">ANDROID · OFFLINE</p>
-      <h1 id="product-title">Печатная касса</h1>
-      <p class="product-subtitle">От модели — к цене заказа</p>
+      <h1 id="product-title">Калькулятор стоимости 3D-печати</h1>
+      <p class="product-subtitle">Печатная касса для Android</p>
       <p class="product-description">Введите вес пластика и время печати, добавьте обработку и моделирование. Касса рассчитает стоимость в сомони и округлит цену для клиента вверх до ближайших 5 сомони.</p>
       {% if apk_size is not none %}
       <a class="button button-solid" href="{{ url_for('main.download_print_ledger') }}">{{ icon('download') }} Скачать APK</a>
@@ -19,7 +20,7 @@
     </div>
     <aside class="release-info" aria-labelledby="example-title">
       <p class="eyebrow">ПРИМЕР РАСЧЁТА</p>
-      <h2 id="example-title">Один заказ. Всё учтено.</h2>
+      <h2 id="example-title">Пример расчёта цены 3D-печати</h2>
       <dl>
         <div><dt>Пластик · 322 г</dt><dd>25,76 сом</dd></div>
         <div><dt>Печать · 12 ч 38 мин</dt><dd>50,53 сом</dd></div>

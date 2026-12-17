@@ -82,7 +82,7 @@ class Assets(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
-        if tag in {'script', 'img', 'link'}:
+        if tag in {'script', 'img', 'link'} and not (tag == 'link' and attrs.get('rel') == 'canonical'):
             self.urls.extend(attrs[k] for k in ('href', 'src') if k in attrs)
 
 
@@ -104,3 +104,24 @@ def test_screenshot_and_release_configuration(app):
     assert '/static/images/first.png' in html
     assert '/static/images/second.png' in html
     assert '2026-11-11' in html
+
+
+@pytest.mark.parametrize(('route', 'title', 'heading'), [
+    ('/', 'полезные приложения для Android', 'Разработка'),
+    ('/projects/guitar-tuner', 'Гитарный тюнер для Android', 'Тюнер для гитары и баса'),
+    ('/projects/print-ledger', 'Калькулятор стоимости 3D-печати для Android', 'Калькулятор стоимости 3D-печати'),
+])
+def test_product_search_metadata(app, route, title, heading):
+    response = app.test_client().get(route)
+    assert response.status_code == 200
+    html = response.get_data(as_text=True)
+    assert html.count('rel="canonical"') == 1
+    assert f'rel="canonical" href="https://galchanskiy-studio.com{route}"' in html
+    assert title in html.split('<title>', 1)[1].split('</title>', 1)[0]
+    assert heading in html.split('<h1', 1)[1].split('</h1>', 1)[0]
+
+
+def test_missing_page_has_no_home_canonical(app):
+    response = app.test_client().get('/missing-page')
+    assert response.status_code == 404
+    assert 'rel="canonical"' not in response.get_data(as_text=True)
