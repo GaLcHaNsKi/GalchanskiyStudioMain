@@ -10,7 +10,7 @@
       <p class="eyebrow">UBUNTU 24.04 · GNOME 46</p>
       <h1 id="product-title">Музыка на верхней панели</h1>
       <p class="product-subtitle">Musical Top Bar</p>
-      <p class="product-description">Волны расходятся от центра панели, а эквалайзер поднимается в ритме звука. Расширение реагирует на музыку, видео, игры и уведомления через системный аудиовыход по умолчанию.</p>
+      <p class="product-description">В расширении 8 эффектов: волны расходятся от центра панели, а эквалайзер поднимается в ритме звука. Расширение реагирует на музыку, видео, игры и уведомления через системный аудиовыход по умолчанию.</p>
       <div class="musical-actions">
         {% if zip_size is not none %}
         <a class="button button-solid" href="{{ url_for('main.download_musical_top_bar_v6') }}">{{ icon('download') }} Скачать ZIP</a>
@@ -22,11 +22,11 @@
     <aside class="release-info">
       <h2>Звук остаётся на устройстве</h2>
       <p>Расширение получает звук с монитора аудиовыхода через <code>parec</code> и анализирует его в памяти. Микрофон не используется, аудио не сохраняется и не отправляется.</p>
-      <p>Работает с PulseAudio и PipeWire-Pulse. В настройках доступны восемь эффектов, чувствительность и плавность. Цвета можно менять для шести цветовых режимов.</p>
+      <p>Работает с PulseAudio и PipeWire-Pulse. В настройках доступны чувствительность и плавность. Цвета можно менять для шести цветовых режимов.</p>
     </aside>
   </section>
   <section class="product-section" aria-labelledby="effects-title">
-    <h2 id="effects-title">Два способа увидеть музыку</h2>
+    <h2 id="effects-title">Два примера в работе</h2>
     <p class="musical-note">Реальные снимки панели в тестовом сеансе GNOME 46 при воспроизведении системного звука. Нажмите на снимок, чтобы открыть его в полном размере.</p>
     <figure class="musical-preview">
       <a href="{{ url_for('static', filename='images/musical-top-bar-center-waves-v6.png') }}"><img src="{{ url_for('static', filename='images/musical-top-bar-center-waves-v6.png') }}" width="1280" height="32" alt="Цветные волны расходятся от центра верхней панели GNOME"></a>
@@ -36,6 +36,17 @@
       <a href="{{ url_for('static', filename='images/musical-top-bar-equalizer.png') }}"><img src="{{ url_for('static', filename='images/musical-top-bar-equalizer.png') }}" width="1280" height="160" alt="Частотный эквалайзер поднимается от нижнего края панели GNOME"></a>
       <figcaption><strong>Spectrum equalizer</strong> — низкие частоты слева, высокие справа. Высота столбиков следует за громкостью каждой полосы.</figcaption>
     </figure>
+  </section>
+  <section class="product-section" aria-labelledby="more-effects-title">
+    <h2 id="more-effects-title">Ещё шесть эффектов</h2>
+    <ul class="feature-grid">
+      <li><span><strong>Color pulse</strong> — яркость фона панели пульсирует в такт громкости.</span></li>
+      <li><span><strong>Animated gradient</strong> — два выбранных цвета образуют градиент, интенсивность которого меняется со звуком.</span></li>
+      <li><span><strong>Edge lighting</strong> — звук подсвечивает нижнюю кромку панели.</span></li>
+      <li><span><strong>Aurora</strong> — цвета перетекают по панели быстрее на громких фрагментах.</span></li>
+      <li><span><strong>Bass surge</strong> — на басовых ударах свечение поднимается от нижнего края.</span></li>
+      <li><span><strong>Stereo drift</strong> — сильнее подсвечивается сторона панели, соответствующая более громкому каналу.</span></li>
+    </ul>
   </section>
   <section class="release-info musical-install" aria-labelledby="install-title">
     <h2 id="install-title">Установка на Ubuntu 24.04 / GNOME 46</h2>
