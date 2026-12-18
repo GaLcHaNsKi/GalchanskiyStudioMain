@@ -21,6 +21,7 @@ def settings():
     musical_zip = Path(os.environ.get(
         'MUSICAL_TOP_BAR_ZIP_PATH', 'releases/musical-top-bar-4.shell-extension.zip')).expanduser()
     return {
+        'MUSICAL_TOP_BAR_V6_ZIP_PATH': BASE_DIR / 'releases/musical-top-bar-6.shell-extension.zip',
         'MUSICAL_TOP_BAR_ZIP_PATH': musical_zip if musical_zip.is_absolute() else BASE_DIR / musical_zip,
         'STUDIO_NAME': os.environ.get('STUDIO_NAME', 'Galchanskiy Studio'),
         'LIBRARY_URL': public_url('LIBRARY_URL', 'https://library.galchanskiy-studio.com'),

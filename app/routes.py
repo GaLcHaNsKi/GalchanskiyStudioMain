@@ -90,7 +90,7 @@ def download_print_ledger():
 
 @bp.get('/projects/musical-top-bar')
 def musical_top_bar():
-    path = Path(current_app.config['MUSICAL_TOP_BAR_ZIP_PATH'])
+    path = Path(current_app.config['MUSICAL_TOP_BAR_V6_ZIP_PATH'])
     try:
         size = path.stat().st_size if path.is_file() else None
     except OSError:
@@ -104,6 +104,17 @@ def download_musical_top_bar():
         return send_file(Path(current_app.config['MUSICAL_TOP_BAR_ZIP_PATH']),
                          mimetype='application/zip', as_attachment=True,
                          download_name='musical-top-bar-4.shell-extension.zip',
+                         conditional=True, max_age=0)
+    except (FileNotFoundError, IsADirectoryError, PermissionError):
+        abort(404)
+
+
+@bp.get('/downloads/musical-top-bar-6.shell-extension.zip')
+def download_musical_top_bar_v6():
+    try:
+        return send_file(Path(current_app.config['MUSICAL_TOP_BAR_V6_ZIP_PATH']),
+                         mimetype='application/zip', as_attachment=True,
+                         download_name='musical-top-bar-6.shell-extension.zip',
                          conditional=True, max_age=0)
     except (FileNotFoundError, IsADirectoryError, PermissionError):
         abort(404)
